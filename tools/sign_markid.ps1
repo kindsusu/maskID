@@ -4,7 +4,7 @@
     MarkID.exe 에 자체서명(Authenticode) 코드 서명을 적용합니다.
 
 .DESCRIPTION
-    - Cert:\CurrentUser\My 에서 게시자(김권수 / HRteam)용 코드 서명 인증서를
+    - Cert:\CurrentUser\My 에서 게시자(김권수 / kindsusu)용 코드 서명 인증서를
       찾고, 없으면 5년 유효한 자체서명 인증서를 새로 만듭니다(멱등).
     - dist\MarkID.exe(또는 -ExePath) 에 SHA-256 Authenticode 서명을 적용하고,
       DigiCert -> Sectigo 순으로 타임스탬프를 시도합니다(둘 다 실패 시 경고 후
@@ -30,7 +30,7 @@ $ErrorActionPreference = 'Stop'
 
 # --- 상수 -----------------------------------------------------------------
 $CODESIGN_EKU  = '1.3.6.1.5.5.7.3.3'                 # Code Signing EKU OID
-$NEW_SUBJECT   = 'CN=김권수, O=HRteam, OU=HRteam'    # 생성할 인증서 주체
+$NEW_SUBJECT   = 'CN=김권수, O=kindsusu'             # 생성할 인증서 주체
 $TS_SERVERS    = @('http://timestamp.digicert.com', 'http://timestamp.sectigo.com')
 
 function Write-Info { param([string]$Message) Write-Host "[MarkID 서명] $Message" }
@@ -56,7 +56,7 @@ try {
     $cert = Get-ChildItem -Path Cert:\CurrentUser\My | Where-Object {
         $_.HasPrivateKey -and
         $_.NotBefore -le $now -and $_.NotAfter -gt $now -and
-        $_.Subject -match 'CN=김권수' -and $_.Subject -match 'O=HRteam' -and
+        $_.Subject -match 'CN=김권수' -and $_.Subject -match 'O=kindsusu' -and
         ($_.EnhancedKeyUsageList | Where-Object { $_.ObjectId -eq $CODESIGN_EKU })
     } | Sort-Object NotAfter -Descending | Select-Object -First 1
 
@@ -132,7 +132,7 @@ try {
     # ---------------------------------------------------------------------
     # 4) 공개 인증서 내보내기 (신뢰 저장소 자동 등록은 하지 않음)
     # ---------------------------------------------------------------------
-    $cerPath = Join-Path (Split-Path -Parent $ExePath) 'HRteam-김권수-codesign.cer'
+    $cerPath = Join-Path (Split-Path -Parent $ExePath) 'kindsusu-codesign.cer'
     $null = Export-Certificate -Cert $cert -FilePath $cerPath -Type CERT
     Write-Info "공개 인증서 내보내기 완료: $cerPath"
     Write-Info '(이 인증서는 신뢰 저장소에 자동 등록하지 않습니다. 배포 PC 신뢰 등록 방법은 README 를 참고하세요.)'

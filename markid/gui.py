@@ -329,7 +329,7 @@ class MarkIDApp:
 
         right = tk.Frame(hdr, bg=NAVY)
         right.pack(side="right", padx=14)
-        tk.Label(right, text="v%s · HRteam" % __version__, bg=NAVY,
+        tk.Label(right, text="v%s · kindsusu" % __version__, bg=NAVY,
                  fg="#AFC0D4", font=FONT_SUB).pack(side="left", padx=(0, 12))
         self.btn_info = tk.Button(
             right, text="정보", command=self.show_info, relief="flat",
@@ -727,7 +727,7 @@ class MarkIDApp:
         grid = tk.Frame(frm, bg=CARD_BG)
         grid.pack(anchor="w")
         rows = (("버전", "v%s" % __version__), ("게시자", "김권수"),
-                ("조직", "HRteam"))
+                ("저장소", "github.com/kindsusu/maskID"))
         for i, (k, v) in enumerate(rows):
             tk.Label(grid, text=k, bg=CARD_BG, fg=TEXT_SUB, font=FONT,
                      width=6, anchor="w").grid(row=i, column=0, sticky="w", pady=1)

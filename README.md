@@ -10,8 +10,8 @@ Windows 프로그램입니다.
   사진(회전된 사진 포함)과 진위조회 화면 속 번호까지 찾아냅니다.
 - **PDF 리더 불필요**: 프로그램 안에서 원본과 결과를 바로 미리보기할 수 있습니다.
 
-> **게시자** 김권수 · **조직** HRteam · **버전** 1.5.0
-> 실행 파일에는 게시자 신원(회사 HRteam, 저작권 김권수)이 버전 리소스로 포함되며,
+> **게시자** 김권수 (kindsusu) · **버전** 1.5.0 · **라이선스** AGPL-3.0
+> 실행 파일에는 게시자 신원(저작권 김권수)이 버전 리소스로 포함되며,
 > 자체서명(Authenticode)이 적용됩니다. 자세한 내용은 아래 **7. 신뢰 및 서명**을 참고하세요.
 
 ---
@@ -172,31 +172,31 @@ MarkID.exe --cli --input 계약서.pdf --scope full --style box --address --repo
 
 ## 7. 신뢰 및 서명
 
-**게시자:** 김권수  **조직:** HRteam  **버전:** 1.5.0
+**게시자:** 김권수 (kindsusu)  **버전:** 1.5.0
 
-- **버전 리소스**: `MarkID.exe`에는 회사명(`HRteam`), 저작권(`Copyright (c) 2026 김권수 (HRteam)`),
+- **버전 리소스**: `MarkID.exe`에는 게시자(`kindsusu`), 저작권(`Copyright (c) 2026 김권수`),
   제품/파일 버전(`1.5.0.0`) 등이 버전 리소스로 포함됩니다. 파일 속성 창의 **[자세히]** 탭에서 확인할 수 있습니다.
 - **디지털 서명(자체서명)**: 빌드 후 `tools\sign_markid.ps1`을 실행하면 자체서명(Authenticode, SHA-256)
-  코드 서명이 적용됩니다. 서명된 파일은 **파일 속성 → [디지털 서명] 탭**에서 서명자(김권수 / HRteam)를 확인할 수 있습니다.
+  코드 서명이 적용됩니다. 서명된 파일은 **파일 속성 → [디지털 서명] 탭**에서 서명자(김권수 / kindsusu)를 확인할 수 있습니다.
 - **SmartScreen 경고 안내(솔직한 고지)**: 이 서명은 **공인 인증기관(CA)이 발급한 인증서가 아니라
   자체서명 인증서**입니다. 따라서 인증서를 신뢰하도록 등록하지 않은 **다른 PC에서는 Windows SmartScreen/
   "알 수 없는 게시자" 경고가 나타날 수 있습니다.** 이는 정상이며, 파일이 손상되었다는 뜻은 아닙니다.
 
-### 사내 배포 PC에 서명 인증서 등록하기
+### 다른 PC에 서명 인증서 등록하기
 
-사내 배포 담당자가 출처를 확인한 공개 인증서 `dist\HRteam-김권수-codesign.cer`를 해당 PC의 **신뢰할 수 있는 게시자**와 **신뢰할 수 있는 루트 인증 기관** 저장소에 등록하면 Windows가 해당 게시자의 서명을 신뢰할 수 있습니다. 이 등록이 SmartScreen 경고를 해제하는 것은 아닙니다.
+배포하는 사람이 출처를 확인한 공개 인증서 `dist\kindsusu-codesign.cer`를 해당 PC의 **신뢰할 수 있는 게시자**와 **신뢰할 수 있는 루트 인증 기관** 저장소에 등록하면 Windows가 해당 게시자의 서명을 신뢰할 수 있습니다. 이 등록이 SmartScreen 경고를 해제하는 것은 아닙니다.
 
 - **인증서 관리자(GUI)**: `certmgr.msc`(현재 사용자) 또는 `certlm.msc`(로컬 컴퓨터, 관리자 권한) 실행 →
   **"신뢰할 수 있는 게시자"** 와 **"신뢰할 수 있는 루트 인증 기관"** 에 각각 `.cer` 가져오기.
 - **명령줄(certutil)** — 로컬 컴퓨터 전체 적용(관리자 권한 필요):
   ```
-  certutil -addstore -f "TrustedPublisher" "dist\HRteam-김권수-codesign.cer"
-  certutil -addstore -f "Root"             "dist\HRteam-김권수-codesign.cer"
+  certutil -addstore -f "TrustedPublisher" "dist\kindsusu-codesign.cer"
+  certutil -addstore -f "Root"             "dist\kindsusu-codesign.cer"
   ```
   현재 사용자에게만 적용하려면 `-user` 옵션을 추가합니다(관리자 권한 불필요):
   ```
-  certutil -user -addstore -f "TrustedPublisher" "dist\HRteam-김권수-codesign.cer"
-  certutil -user -addstore -f "Root"             "dist\HRteam-김권수-codesign.cer"
+  certutil -user -addstore -f "TrustedPublisher" "dist\kindsusu-codesign.cer"
+  certutil -user -addstore -f "Root"             "dist\kindsusu-codesign.cer"
   ```
 
 > 공인 OV·EV 인증서로 서명해도 새 파일이나 게시자의 평판이 아직 형성되지 않았다면 SmartScreen 경고가 표시될 수 있습니다. EV 인증서도 즉시 통과를 보장하지 않습니다. [Microsoft의 SmartScreen 평판 안내](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)를 참고하세요.
@@ -204,6 +204,8 @@ MarkID.exe --cli --input 계약서.pdf --scope full --style box --address --repo
 ---
 
 ## 8. 오픈소스 고지
+
+MarkID는 **GNU AGPL-3.0** 오픈소스입니다. 전체 조항은 [LICENSE](LICENSE)를 참고하세요.
 
 MarkID는 여러 오픈소스 구성요소를 사용합니다. 각 구성요소의 이름·버전·라이선스·출처는
 **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)** 에 정리되어 있습니다.
