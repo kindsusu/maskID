@@ -13,7 +13,7 @@ REM      .venv\Scripts\pyinstaller.exe ...   (used below)
 REM
 REM  The build embeds the publisher identity + icon:
 REM    --icon assets\MarkID.ico            program icon (multi-resolution .ico)
-REM    --version-file version_info.txt     version resource (CompanyName=HRteam,
+REM    --version-file version_info.txt     version resource (CompanyName=kindsusu,
 REM                                        LegalCopyright=Kim Kwon-su, ver 1.3.0.0)
 REM ==========================================================================
 setlocal
